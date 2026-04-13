@@ -1,0 +1,24 @@
+Phần 1 – Phân tích logic
+1. Vi phạm nguyên tắc gì?
+
+Đoạn code bị lặp:
+
+model.addAttribute("categories", ...);
+
+ở nhiều hàm GET
+
+→ Vi phạm nguyên tắc DRY (Don't Repeat Yourself)
+
+2. Rủi ro nếu có 20 trang
+
+Nếu sau này có 20 trang đều dùng categories:
+
+Phải copy-paste 20 lần
+Khi sửa (ví dụ đổi tên category, thêm logic DB):
+Phải sửa 20 chỗ
+Dễ:
+Quên sửa → bug
+Sửa lệch → dữ liệu không đồng nhất
+
+Kết luận:
+Code khó bảo trì, dễ lỗi, không scale được
